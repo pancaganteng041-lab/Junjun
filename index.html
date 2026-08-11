@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Juna • Mao Mao's Garden</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%,#183d32 0%,transparent 30%),
+        radial-gradient(circle at 80% 10%,#243d28 0%,transparent 25%),
+        linear-gradient(135deg,#050806,#0a120e 50%,#050705);
+    color:#eaffdf;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* PARTICLES */
+
+.particle{
+    position:fixed;
+    width:4px;
+    height:4px;
+    background:#a8ff9b;
+    border-radius:50%;
+    opacity:.5;
+    pointer-events:none;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(110vh) scale(.4);
+        opacity:0;
+    }
+    20%{opacity:.6}
+    80%{opacity:.5}
+    100%{
+        transform:translateY(-10vh) scale(1.4);
+        opacity:0;
+    }
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:15px;
+    left:50%;
+    transform:translateX(-50%);
+    width:92%;
+    max-width:1000px;
+    padding:14px 20px;
+    border:1px solid rgba(160,255,130,.2);
+    border-radius:25px;
+    background:rgba(5,10,7,.7);
+    backdrop-filter:blur(15px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:999;
+    box-shadow:0 0 30px rgba(100,255,100,.08);
+}
+
+.logo{
+    font-size:20px;
+    font-weight:bold;
+    color:#caffb8;
+}
+
+.logo span{
+    color:#75ff70;
+}
+
+nav a{
+    color:#d8ead1;
+    text-decoration:none;
+    margin-left:18px;
+    font-size:14px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#8cff72;
+    text-shadow:0 0 12px #6cff6c;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:100px 20px 60px;
+    position:relative;
+}
+
+.hero-box{
+    max-width:850px;
+    animation:appear 1.5s ease;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:30px;
+    border:1px solid #6dff73;
+    color:#9dff9b;
+    background:rgba(80,255,80,.06);
+    box-shadow:0 0 20px rgba(100,255,100,.15);
+    margin-bottom:25px;
+}
+
+h1{
+    font-size:clamp(45px,10vw,100px);
+    line-height:.95;
+    letter-spacing:-5px;
+}
+
+h1 span{
+    color:#83ff72;
+    text-shadow:
+        0 0 10px #62ff64,
+        0 0 40px rgba(90,255,80,.4);
+}
+
+.subtitle{
+    margin:25px auto;
+    max-width:650px;
+    color:#aebba8;
+    line-height:1.7;
+    min-height:55px;
+}
+
+.cursor{
+    color:#86ff75;
+    animation:blink .7s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:0}
+}
+
+/* BUTTON */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.btn{
+    padding:14px 25px;
+    border-radius:15px;
+    text-decoration:none;
+    color:#071007;
+    background:#91ff78;
+    font-weight:bold;
+    box-shadow:0 0 25px rgba(100,255,80,.25);
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px) scale(1.03);
+    box-shadow:0 0 40px rgba(100,255,80,.55);
+}
+
+.btn.dark{
+    color:#caffc2;
+    background:#111a13;
+    border:1px solid #39513b;
+}
+
+/* SECTIONS */
+
+section{
+    padding:90px 7%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-title h2{
+    font-size:40px;
+}
+
+.section-title p{
+    color:#849181;
+    margin-top:10px;
+}
+
+/* CARDS */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    position:relative;
+    padding:28px;
+    min-height:220px;
+    border-radius:25px;
+    border:1px solid rgba(150,255,120,.15);
+    background:linear-gradient(
+        145deg,
+        rgba(30,50,30,.65),
+        rgba(8,15,10,.8)
+    );
+    overflow:hidden;
+    transition:.4s;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    width:100px;
+    height:100px;
+    background:#7dff70;
+    filter:blur(70px);
+    opacity:.08;
+    right:-30px;
+    top:-30px;
+}
+
+.card:hover{
+    transform:translateY(-10px) rotateX(3deg);
+    border-color:#7eff72;
+    box-shadow:0 15px 40px rgba(50,255,70,.12);
+}
+
+.icon{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.card h3{
+    margin-bottom:12px;
+    color:#cfffca;
+}
+
+.card p{
+    color:#8e9d8c;
+    line-height:1.6;
+}
+
+/* PROFILE */
+
+.profile{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    align-items:center;
+}
+
+.profile-box{
+    padding:35px;
+    border-radius:30px;
+    background:rgba(10,20,12,.8);
+    border:1
